@@ -473,6 +473,10 @@ public class VolumeDialogImpl implements VolumeDialog, Dumpable,
         mWindowGravity = Gravity.getAbsoluteGravity(gravity,
                 mContext.getResources().getConfiguration().getLayoutDirection());
         lp.gravity = mWindowGravity;
+        lp.y = (mWindowGravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.CENTER_VERTICAL
+                ? mContext.getResources().getDimensionPixelSize(R.dimen.volume_dialog_vertical_offset)
+                : 0;
+        mWindow.setAttributes(lp);
     }
 
     @VisibleForTesting int getWindowGravity() {

@@ -141,9 +141,13 @@ constructor(
                         bottom = insetsValues.bottom,
                     )
                     if (isVolumeDialogVertical) {
+                        val offset = view.resources.getDimensionPixelSize(
+                            R.dimen.volume_dialog_vertical_offset
+                        )
+                        val margin = getSliderVerticalMargin()
                         mainSliderContainer?.updateMargin(
-                            top = getSliderVerticalMargin() - view.paddingTop,
-                            bottom = getSliderVerticalMargin() - view.paddingBottom,
+                            top = margin - view.paddingTop + offset,
+                            bottom = margin - view.paddingBottom - offset,
                         )
                     } else {
                         mainSliderContainer?.updateMargin(

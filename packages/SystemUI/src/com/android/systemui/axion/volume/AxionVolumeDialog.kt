@@ -86,12 +86,22 @@ class AxionVolumeDialog @Inject constructor(
     }
 
     fun updateWindowGravity(isLeftSide: Boolean) {
-        val gravity = if (volumeStyle == VolumeStyle.MOTO && motoExpanded) {
+        val win = window ?: return
+        val centered = volumeStyle == VolumeStyle.MOTO && motoExpanded
+        val gravity = if (centered) {
             Gravity.CENTER
         } else {
             (if (isLeftSide) Gravity.START else Gravity.END) or Gravity.CENTER_VERTICAL
         }
-        window?.setGravity(gravity)
+        val offset = if (centered) 0 else {
+            win.context.resources.getDimensionPixelSize(R.dimen.volume_dialog_vertical_offset)
+        }
+        val attrs = win.attributes
+        if (attrs.gravity != gravity || attrs.y != offset) {
+            attrs.gravity = gravity
+            attrs.y = offset
+            win.attributes = attrs
+        }
     }
 
     private fun onMotoExpandedLayoutChanged(expanded: Boolean) {
